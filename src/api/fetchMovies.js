@@ -1,4 +1,4 @@
-export async function fetchData() {
+export async function fetchMovies() {
   const options = {
     method: "GET",
     headers: {

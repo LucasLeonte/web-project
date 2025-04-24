@@ -5,7 +5,7 @@
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  background-color: #111010;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -82,12 +82,12 @@ button:focus-visible {
 
 .movie-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
   padding: 2rem;
 }
 
-.movie-grid img {
+img {
   width: 100%;
   height: auto;
   border-radius: 8px;
@@ -97,11 +97,41 @@ button:focus-visible {
 
 .movie-grid img:hover {
   transform: scale(1.05);
+  cursor: pointer;
+}
+
+.movie-details {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.movie-details img {
+  width: 350px;
+}
+
+.movie-details div {
+  flex: 1;
+}
+
+@media (max-width: 1024px) {
+  .movie-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
   .movie-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .movie-details {
+    display: block;
+  }
+  .movie-details img {
+    width: 50%;
   }
 }
 

@@ -1,20 +1,23 @@
-import { fetchData } from "../js/api/fetchData";
+import { fetchMovies } from "../api/fetchMovies";
 import { renderMoviePage } from "./moviePage";
 
-export async function welcomePage() {
+export async function homePage() {
   document.querySelector("#app").innerHTML = `
-  <h1>Welcome to TMDB Project</h1>
+  <h1>Welcome to TMDB Project!</h1>
+  <h2 id="loading">Loading movies...</h2>
   <div class="movie-grid"></div>
   `;
-  await renderWelcomePage();
+  await renderMovies();
 }
 
-async function renderWelcomePage() {
+async function renderMovies() {
   try {
-    const data = await fetchData();
+    const movies = await fetchMovies();
     const movieGrid = document.querySelector(".movie-grid");
+    const loadingText = document.querySelector("#loading");
+    loadingText.style.display = "none";
 
-    data.results.forEach((element) => {
+    movies.results.forEach((element) => {
       const movieElement = document.createElement("div");
       movieElement.innerHTML = `<p>${element.title}</p>`;
 
@@ -30,8 +33,6 @@ async function renderWelcomePage() {
       movieElement.appendChild(img);
       movieGrid.appendChild(movieElement);
     });
-
-    // console.log(data.results);
   } catch (error) {
     console.error("Error fetching data:", error);
   }
