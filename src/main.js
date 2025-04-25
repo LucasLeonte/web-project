@@ -1,9 +1,11 @@
-import { homePage } from "./pages/home";
-import { moviesPage } from "./pages/movies";
+import { handleRoute, navigateTo } from "./router.js";
 
-document.getElementById("movies").addEventListener("click", (event) => {
-  event.preventDefault(); // Prevent page reload --> fix with router
-  moviesPage();
+document.querySelectorAll("nav a").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const path = event.target.getAttribute("href");
+    navigateTo(path);
+  });
 });
 
-await homePage();
+handleRoute();
