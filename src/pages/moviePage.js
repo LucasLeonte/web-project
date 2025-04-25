@@ -1,5 +1,5 @@
 import { fetchMovieById } from "../api/fetchMovieById";
-import { homePage } from "./home";
+import { moviesPage } from "./movies";
 
 export async function renderMoviePage(movieId) {
   document.querySelector("#app").innerHTML = `
@@ -11,37 +11,41 @@ export async function renderMoviePage(movieId) {
 
 async function renderMovieDetails(movieId) {
   try {
-    const element = await fetchMovieById(movieId);
+    const movie = await fetchMovieById(movieId);
 
     const h1 = document.querySelector("h1");
     const movieDetails = document.querySelector(".movie-details");
 
-    h1.innerHTML = element.title;
+    h1.innerHTML = movie.title;
 
     const img = document.createElement("img");
-    img.src = `https://image.tmdb.org/t/p/w500${element.poster_path}`;
+    img.src = `https://image.tmdb.org/t/p/w500${movie.poster_path}`;
 
     const overview = document.createElement("p");
-    overview.innerHTML = `<strong>Overview:</strong> ${element.overview}`;
+    overview.innerHTML = `<strong>Overview:</strong> ${movie.overview}`;
 
     const releaseDate = document.createElement("p");
-    releaseDate.innerHTML = `<strong>Release Date:</strong> ${element.release_date}`;
+    const date = movie.release_date.split("-");
+    releaseDate.innerHTML = `<strong>Release Date:</strong> ${date[2]}/${date[1]}/${date[0]}`;
 
     const genres = document.createElement("p");
-    genres.innerHTML = `<strong>Genres:</strong> ${element.genres
+    genres.innerHTML = `<strong>Genres:</strong> ${movie.genres
       .map((genre) => genre.name)
       .join(", ")}`;
 
     const runtime = document.createElement("p");
-    runtime.innerHTML = `<strong>Runtime:</strong> ${element.runtime} minutes`;
+    runtime.innerHTML = `<strong>Runtime:</strong> ${movie.runtime} minutes`;
+
+    const originalLanguage = document.createElement("p");
+    originalLanguage.innerHTML = `<strong>Original Language:</strong> ${movie.original_language.toUpperCase()}`;
 
     const rating = document.createElement("p");
-    rating.innerHTML = `<strong>Rating:</strong> ${element.vote_average} / 10 (${element.vote_count} votes)`;
+    rating.innerHTML = `<strong>Rating:</strong> ${movie.vote_average}/10 (${movie.vote_count} votes)`;
 
     const returnBtn = document.createElement("button");
     returnBtn.innerHTML = "Return to Movies";
     returnBtn.onclick = () => {
-      homePage();
+      moviesPage();
     };
 
     const textWrapper = document.createElement("div");
@@ -49,6 +53,7 @@ async function renderMovieDetails(movieId) {
     textWrapper.appendChild(releaseDate);
     textWrapper.appendChild(genres);
     textWrapper.appendChild(runtime);
+    textWrapper.appendChild(originalLanguage);
     textWrapper.appendChild(rating);
     textWrapper.appendChild(returnBtn);
 
