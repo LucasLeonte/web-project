@@ -1,8 +1,9 @@
 import { fetchMovieById } from "../api/fetchMovieById";
-import { moviesPage } from "./movies";
 
 export async function renderMoviePage(movieId) {
-  document.querySelector("#app").innerHTML = `
+  const app = document.querySelector("#app");
+  app.classList.remove("homepage");
+  app.innerHTML = `
     <h1>Loading...</h1>
     <div class="movie-details"></div>
   `;
@@ -42,12 +43,6 @@ async function renderMovieDetails(movieId) {
     const rating = document.createElement("p");
     rating.innerHTML = `<strong>Rating:</strong> ${movie.vote_average}/10 (${movie.vote_count} votes)`;
 
-    const returnBtn = document.createElement("button");
-    returnBtn.innerHTML = "Return to Movies";
-    returnBtn.onclick = () => {
-      moviesPage();
-    };
-
     const textWrapper = document.createElement("div");
     textWrapper.appendChild(overview);
     textWrapper.appendChild(releaseDate);
@@ -55,7 +50,6 @@ async function renderMovieDetails(movieId) {
     textWrapper.appendChild(runtime);
     textWrapper.appendChild(originalLanguage);
     textWrapper.appendChild(rating);
-    textWrapper.appendChild(returnBtn);
 
     movieDetails.appendChild(img);
     movieDetails.appendChild(textWrapper);

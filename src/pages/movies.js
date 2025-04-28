@@ -1,8 +1,10 @@
 import { fetchMovies } from "../api/fetchMovies";
-import { renderMoviePage } from "./moviePage";
+import { navigateTo } from "../router.js";
 
 export async function moviesPage() {
-  document.querySelector("#app").innerHTML = `
+  const app = document.querySelector("#app");
+  app.classList.remove("homepage");
+  app.innerHTML = `
     <h1>Popular</h1>
     <div class="flex-container">
       <div class="setting-container">
@@ -51,7 +53,6 @@ export async function moviesPage() {
 
   await renderMovies();
 
-  // Event listeners for filters
   document
     .getElementById("apply-filters")
     .addEventListener("click", applyFilters);
@@ -69,58 +70,6 @@ async function renderMovies() {
   }
 }
 
-function applyFilters() {
-  const sortValue = document.getElementById("sort").value;
-  const genreValue = document.getElementById("genre").value;
-
-  fetchMovies()
-    .then((movies) => {
-      let filteredMovies = movies.results;
-
-      // Apply sorting
-      filteredMovies = sortMovies(filteredMovies, sortValue);
-
-      // Apply genre filtering
-      if (genreValue) {
-        filteredMovies = filteredMovies.filter((movie) =>
-          movie.genre_ids.includes(parseInt(genreValue))
-        );
-      }
-
-      makeMovieGrid(filteredMovies);
-    })
-    .catch((error) => console.error("Error fetching data:", error));
-}
-
-function resetFilters() {
-  document.getElementById("sort").selectedIndex = 0;
-  document.getElementById("genre").selectedIndex = 0;
-  renderMovies();
-}
-
-function sortMovies(movies, sortValue) {
-  switch (sortValue) {
-    case "pop-desc":
-      return movies.sort((a, b) => b.popularity - a.popularity);
-    case "pop-asc":
-      return movies.sort((a, b) => a.popularity - b.popularity);
-    case "date-desc":
-      return movies.sort(
-        (a, b) => new Date(b.release_date) - new Date(a.release_date)
-      );
-    case "date-asc":
-      return movies.sort(
-        (a, b) => new Date(a.release_date) - new Date(b.release_date)
-      );
-    case "title-start":
-      return movies.sort((a, b) => a.title.localeCompare(b.title));
-    case "title-end":
-      return movies.sort((a, b) => b.title.localeCompare(a.title));
-    default:
-      return movies;
-  }
-}
-
 function makeMovieGrid(movies) {
   const movieGrid = document.querySelector(".movie-grid");
   movieGrid.innerHTML = "";
@@ -134,7 +83,9 @@ function makeMovieGrid(movies) {
     img.src = `https://image.tmdb.org/t/p/w500${movie.poster_path}`;
     img.alt = movie.title;
 
-    movieElement.addEventListener("click", () => renderMoviePage(movie.id));
+    movieElement.addEventListener("click", () =>
+      navigateTo(`/movie/${movie.id}`)
+    );
 
     movieElement.appendChild(img);
     movieElement.innerHTML += `<p>${movie.title}</p>`;

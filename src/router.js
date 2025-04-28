@@ -2,17 +2,33 @@ const routes = {
   "/": () => import("./pages/home.js").then((module) => module.homePage),
   "/movies": () =>
     import("./pages/movies.js").then((module) => module.moviesPage),
-  // "/account": () => import("./pages/account.js"),
-  //   "/about": () => import("./pages/about.js"),
-  //   "/contact": () => import("./pages/contact.js"),
+  "/movie/:id": (id) =>
+    import("./pages/moviePage.js").then((module) => module.renderMoviePage(id)),
 };
 
 export async function handleRoute() {
-  const path = window.location.pathname;
-  const route = routes[path] || routes["/"];
-  const renderPage = await route();
+  const app = document.querySelector("#app");
 
-  await renderPage();
+  // Determine the current path and parameters
+  const path = window.location.pathname;
+  const match = path.match(/^\/movie\/(\d+)$/); // Match dynamic movie route
+
+  // Switch between homepage and other pages
+  if (path === "/") {
+    app.classList.add("homepage");
+  } else {
+    app.classList.remove("homepage");
+  }
+
+  if (match) {
+    const movieId = match[1];
+    const renderPage = routes["/movie/:id"];
+    await renderPage(movieId);
+  } else {
+    const route = routes[path] || routes["/"];
+    const renderPage = await route();
+    await renderPage();
+  }
 }
 
 export function navigateTo(path) {
