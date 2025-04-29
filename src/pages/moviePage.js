@@ -4,55 +4,59 @@ export async function renderMoviePage(movieId) {
   const app = document.querySelector("#app");
   app.classList.remove("homepage");
   app.innerHTML = `
-    <h1>Loading...</h1>
-    <div class="movie-details"></div>
+      <div class="movie-details">
+        <div class="movie-poster">
+          <img src="" alt="Movie Poster" id="movie-poster" />
+        </div>
+        <div class="movie-info">
+          <h1 id="movie-title">Loading...</h1>
+          <p id="movie-overview"></p>
+          <p id="movie-release-date"></p>
+          <p id="movie-genres"></p>
+          <p id="movie-runtime"></p>
+          <p id="movie-language"></p>
+          <p id="movie-rating"></p>
+        </div>
+        <button id="go-back-button">Go Back</button>
+      </div>
   `;
+
+  document.getElementById("go-back-button").addEventListener("click", () => {
+    history.back();
+  });
+
   await renderMovieDetails(movieId);
 }
 
 async function renderMovieDetails(movieId) {
   try {
     const movie = await fetchMovieById(movieId);
-
-    const h1 = document.querySelector("h1");
-    const movieDetails = document.querySelector(".movie-details");
-
-    h1.innerHTML = movie.title;
-
-    const img = document.createElement("img");
-    img.src = `https://image.tmdb.org/t/p/w500${movie.poster_path}`;
-
-    const overview = document.createElement("p");
-    overview.innerHTML = `<strong>Overview:</strong> ${movie.overview}`;
-
-    const releaseDate = document.createElement("p");
     const date = movie.release_date.split("-");
-    releaseDate.innerHTML = `<strong>Release Date:</strong> ${date[2]}/${date[1]}/${date[0]}`;
 
-    const genres = document.createElement("p");
-    genres.innerHTML = `<strong>Genres:</strong> ${movie.genres
+    document.getElementById("movie-title").textContent = movie.title;
+    document.getElementById(
+      "movie-poster"
+    ).src = `https://image.tmdb.org/t/p/w500${movie.poster_path}`;
+    document.getElementById(
+      "movie-overview"
+    ).innerHTML = `<strong>Overview:</strong> ${movie.overview}`;
+    document.getElementById(
+      "movie-release-date"
+    ).innerHTML = `<strong>Release Date:</strong> ${date[2]}/${date[1]}/${date[0]}`;
+    document.getElementById(
+      "movie-genres"
+    ).innerHTML = `<strong>Genres:</strong> ${movie.genres
       .map((genre) => genre.name)
       .join(", ")}`;
-
-    const runtime = document.createElement("p");
-    runtime.innerHTML = `<strong>Runtime:</strong> ${movie.runtime} minutes`;
-
-    const originalLanguage = document.createElement("p");
-    originalLanguage.innerHTML = `<strong>Original Language:</strong> ${movie.original_language.toUpperCase()}`;
-
-    const rating = document.createElement("p");
-    rating.innerHTML = `<strong>Rating:</strong> ${movie.vote_average}/10 (${movie.vote_count} votes)`;
-
-    const textWrapper = document.createElement("div");
-    textWrapper.appendChild(overview);
-    textWrapper.appendChild(releaseDate);
-    textWrapper.appendChild(genres);
-    textWrapper.appendChild(runtime);
-    textWrapper.appendChild(originalLanguage);
-    textWrapper.appendChild(rating);
-
-    movieDetails.appendChild(img);
-    movieDetails.appendChild(textWrapper);
+    document.getElementById(
+      "movie-runtime"
+    ).innerHTML = `<strong>Runtime:</strong> ${movie.runtime} minutes`;
+    document.getElementById(
+      "movie-language"
+    ).innerHTML = `<strong>Original Language:</strong> ${movie.original_language.toUpperCase()}`;
+    document.getElementById(
+      "movie-rating"
+    ).innerHTML = `<strong>Rating:</strong> ${movie.vote_average}/10 (${movie.vote_count} votes)`;
   } catch (error) {
     console.error("Error fetching movie details:", error);
   }

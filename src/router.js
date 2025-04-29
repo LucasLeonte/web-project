@@ -4,6 +4,8 @@ const routes = {
     import("./pages/movies.js").then((module) => module.moviesPage),
   "/movie/:id": (id) =>
     import("./pages/moviePage.js").then((module) => module.renderMoviePage(id)),
+  "/favorites": () =>
+    import("./pages/favorites.js").then((module) => module.favoritesPage),
 };
 
 export async function handleRoute() {

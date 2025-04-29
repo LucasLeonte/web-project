@@ -1,4 +1,4 @@
-export async function fetchMovies() {
+export async function fetchMovies(filter = "discover") {
   const options = {
     method: "GET",
     headers: {
@@ -8,10 +8,15 @@ export async function fetchMovies() {
     },
   };
 
-  return fetch(
-    "https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=en-US&page=1&sort_by=popularity.desc",
+  const endpoint =
+    filter === "discover"
+      ? "https://api.themoviedb.org/3/discover/movie"
+      : `https://api.themoviedb.org/3/movie/${filter}`;
+
+  const response = await fetch(
+    `${endpoint}?include_adult=false&include_video=false&language=en-US&page=1`,
     options
-  )
-    .then((res) => res.json())
-    .catch((err) => console.error(err));
+  );
+  const data = await response.json();
+  return data;
 }

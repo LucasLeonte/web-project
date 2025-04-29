@@ -5,9 +5,18 @@ export async function moviesPage() {
   const app = document.querySelector("#app");
   app.classList.remove("homepage");
   app.innerHTML = `
-    <h1>Popular</h1>
+    <h1>All Movies</h1>
     <div class="flex-container">
       <div class="setting-container">
+      <label for="category">Category:</label>
+        <select id="category" name="category">
+          <option value="discover">All Movies</option>
+          <option value="popular">Popular</option>
+          <option value="top_rated">Top Rated</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="now_playing">Now Playing</option>
+        </select>
+        
         <label for="sort">Sort:</label>
         <select id="sort" name="sort">
           <option value="pop-desc">Popularity Descending</option>
@@ -42,6 +51,18 @@ export async function moviesPage() {
           <option value="37">Western</option>
         </select>
 
+        <label for="rating">Rating:</label>
+        <select id="rating" name="rating">
+          <option value="">All Ratings</option>
+          <option value="8">8 and above</option>
+          <option value="7">7 and above</option>
+          <option value="6">6 and above</option>
+          <option value="5">5 and above</option>
+        </select>
+
+        <label for="year">Release Year:</label>
+        <input type="number" id="year" name="year" placeholder="e.g., 2020" />
+
         <button id="apply-filters">Apply Filters</button>
         <button id="reset-filters">Reset Filters</button>
       </div>
@@ -51,22 +72,24 @@ export async function moviesPage() {
     </div>
   `;
 
-  await renderMovies();
-
   document
     .getElementById("apply-filters")
     .addEventListener("click", applyFilters);
   document
     .getElementById("reset-filters")
     .addEventListener("click", resetFilters);
+
+  await renderMovies();
 }
 
-async function renderMovies() {
+async function renderMovies(filter = "discover") {
   try {
-    const movies = await fetchMovies();
+    const movies = await fetchMovies(filter);
     makeMovieGrid(movies.results);
+    return movies.results; // Return the movies array for filtering and sorting
   } catch (error) {
     console.error("Error fetching data:", error);
+    return []; // Return an empty array in case of an error
   }
 }
 
@@ -91,4 +114,88 @@ function makeMovieGrid(movies) {
     movieElement.innerHTML += `<p>${movie.title}</p>`;
     movieGrid.appendChild(movieElement);
   });
+}
+
+function applyFilters() {
+  const categoryDropdown = document.getElementById("category");
+  const categoryValue = categoryDropdown.value;
+  const categoryText =
+    categoryDropdown.options[categoryDropdown.selectedIndex].innerText; // Get the inner text of the selected option
+  const sortValue = document.getElementById("sort").value;
+  const genreValue = document.getElementById("genre").value;
+  const ratingValue = document.getElementById("rating").value;
+  const yearValue = document.getElementById("year").value;
+
+  // Update the <h1> text dynamically
+  document.querySelector("h1").textContent = categoryText;
+
+  // Fetch movies based on the selected category
+  renderMovies(categoryValue).then((movies) => {
+    let filteredMovies = [...movies]; // Create a copy of the movies array
+
+    // Apply genre filter
+    if (genreValue) {
+      filteredMovies = filteredMovies.filter((movie) =>
+        movie.genre_ids.includes(parseInt(genreValue))
+      );
+    }
+
+    // Apply rating filter
+    if (ratingValue) {
+      filteredMovies = filteredMovies.filter(
+        (movie) => movie.vote_average >= parseFloat(ratingValue)
+      );
+    }
+
+    // Apply release year filter
+    if (yearValue) {
+      filteredMovies = filteredMovies.filter(
+        (movie) =>
+          new Date(movie.release_date).getFullYear() === parseInt(yearValue)
+      );
+    }
+
+    // Apply sorting
+    filteredMovies = sortMovies(filteredMovies, sortValue);
+
+    if (filteredMovies.length === 0) {
+      document.querySelector(".movie-grid").innerHTML =
+        '<h2 style="display: block">No movies found matching the filters.</h2>';
+      return;
+    }
+
+    // Render the filtered and sorted movies
+    makeMovieGrid(filteredMovies);
+  });
+}
+
+function sortMovies(movies, sortValue) {
+  switch (sortValue) {
+    case "pop-desc":
+      return movies.sort((a, b) => b.popularity - a.popularity); // Sort by popularity descending
+    case "pop-asc":
+      return movies.sort((a, b) => a.popularity - b.popularity); // Sort by popularity ascending
+    case "date-desc":
+      return movies.sort(
+        (a, b) => new Date(b.release_date) - new Date(a.release_date)
+      ); // Sort by release date descending
+    case "date-asc":
+      return movies.sort(
+        (a, b) => new Date(a.release_date) - new Date(b.release_date)
+      ); // Sort by release date ascending
+    case "title-start":
+      return movies.sort((a, b) => a.title.localeCompare(b.title)); // Sort by title A-Z
+    case "title-end":
+      return movies.sort((a, b) => b.title.localeCompare(a.title)); // Sort by title Z-A
+    default:
+      return movies; // Return the original array if no sort value is provided
+  }
+}
+
+function resetFilters() {
+  document.getElementById("sort").selectedIndex = 0;
+  document.getElementById("genre").selectedIndex = 0;
+  document.getElementById("rating").selectedIndex = 0;
+  document.getElementById("year").value = "";
+  renderMovies();
 }
