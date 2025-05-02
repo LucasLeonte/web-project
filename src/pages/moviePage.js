@@ -16,13 +16,38 @@ export async function renderMoviePage(movieId) {
           <p id="movie-runtime"></p>
           <p id="movie-language"></p>
           <p id="movie-rating"></p>
+          <button id="add-to-favorites-button" class="heart-button"></button>
+          <button id="go-back-button">Go Back</button>
         </div>
-        <button id="go-back-button">Go Back</button>
       </div>
   `;
 
   document.getElementById("go-back-button").addEventListener("click", () => {
     history.back();
+  });
+
+  const favoritesButton = document.getElementById("add-to-favorites-button");
+
+  // Check if the movie is already in favorites
+  const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+  if (favorites.includes(movieId)) {
+    favoritesButton.classList.add("filled");
+  }
+
+  // Toggle favorites functionality
+  favoritesButton.addEventListener("click", () => {
+    const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    if (favorites.includes(movieId)) {
+      // Remove from favorites
+      const index = favorites.indexOf(movieId);
+      favorites.splice(index, 1);
+      favoritesButton.classList.remove("filled");
+    } else {
+      // Add to favorites
+      favorites.push(movieId);
+      favoritesButton.classList.add("filled");
+    }
+    localStorage.setItem("favorites", JSON.stringify(favorites));
   });
 
   await renderMovieDetails(movieId);

@@ -8,7 +8,8 @@ export async function moviesPage() {
     <h1>All Movies</h1>
     <div class="flex-container">
       <div class="setting-container">
-      <label for="category">Category:</label>
+      <div class="filterset-container">
+        <label for="category">Category:</label>
         <select id="category" name="category">
           <option value="discover">All Movies</option>
           <option value="popular">Popular</option>
@@ -26,7 +27,9 @@ export async function moviesPage() {
           <option value="title-start">Title (A-Z)</option>
           <option value="title-end">Title (Z-A)</option>
         </select>
+        </div>
       
+      <div class="filterset-container">
         <label for="genre">Genre:</label>
         <select id="genre" name="genre">
           <option value="">All Genres</option>
@@ -59,12 +62,17 @@ export async function moviesPage() {
           <option value="6">6 and above</option>
           <option value="5">5 and above</option>
         </select>
+        </div>
 
+      <div class="filterset-container">
         <label for="year">Release Year:</label>
-        <input type="number" id="year" name="year" placeholder="e.g., 2020" />
+        <input type="number" id="year" name="year" placeholder="e.g. 2020" />
+      </div>
 
-        <button id="apply-filters">Apply Filters</button>
-        <button id="reset-filters">Reset Filters</button>
+      <div class="button-container">
+        <button id="apply-filters">Apply</button>
+        <button id="reset-filters">Reset</button>
+      </div>
       </div>
 
       <h2 id="loading">Loading movies...</h2>
@@ -86,6 +94,7 @@ async function renderMovies(filter = "discover") {
   try {
     const movies = await fetchMovies(filter);
     makeMovieGrid(movies.results);
+    lazyLoadImages(); // Call lazyLoadImages after rendering the grid
     return movies.results; // Return the movies array for filtering and sorting
   } catch (error) {
     console.error("Error fetching data:", error);
@@ -93,7 +102,7 @@ async function renderMovies(filter = "discover") {
   }
 }
 
-function makeMovieGrid(movies) {
+export function makeMovieGrid(movies) {
   const movieGrid = document.querySelector(".movie-grid");
   movieGrid.innerHTML = "";
   document.querySelector("#loading").style.display = "none";
@@ -103,8 +112,9 @@ function makeMovieGrid(movies) {
     movieElement.classList.add("movie-element");
 
     const img = document.createElement("img");
-    img.src = `https://image.tmdb.org/t/p/w500${movie.poster_path}`;
+    img.dataset.src = `https://image.tmdb.org/t/p/w500${movie.poster_path}`; // Use data-src for lazy loading
     img.alt = movie.title;
+    img.classList.add("lazy-image"); // Add a class for lazy-loaded images
 
     movieElement.addEventListener("click", () =>
       navigateTo(`/movie/${movie.id}`)
@@ -114,6 +124,22 @@ function makeMovieGrid(movies) {
     movieElement.innerHTML += `<p>${movie.title}</p>`;
     movieGrid.appendChild(movieElement);
   });
+}
+
+export function lazyLoadImages() {
+  const images = document.querySelectorAll(".lazy-image");
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const img = entry.target;
+        img.src = img.dataset.src; // Set the actual image source
+        img.classList.remove("lazy-image"); // Remove the lazy-image class
+        observer.unobserve(img); // Stop observing the image
+      }
+    });
+  });
+
+  images.forEach((img) => observer.observe(img));
 }
 
 function applyFilters() {
@@ -166,6 +192,7 @@ function applyFilters() {
 
     // Render the filtered and sorted movies
     makeMovieGrid(filteredMovies);
+    lazyLoadImages(); // Reapply lazy loading after filtering
   });
 }
 

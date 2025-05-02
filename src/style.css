@@ -13,13 +13,18 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Ensure the body and #app take up the full height of the viewport */
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Ensure the body spans the full height of the viewport */
   margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
 }
 
 #app {
+  flex: 1; /* Allow #app to grow and take up available space */
+  display: flex;
+  flex-direction: column;
   max-width: 1280px;
   margin: 0 auto;
   padding: 2rem;
@@ -41,8 +46,6 @@ nav {
   background-color: #0b2950;
   text-align: center;
   padding: 1rem 0;
-  display: flex;
-  justify-content: center;
 }
 
 #theme-switcher {
@@ -194,7 +197,7 @@ button:focus-visible {
   color: white;
 }
 
-.movies-section h2 {
+movies-section h2 {
   font-size: 1.5rem;
   margin-bottom: 1rem;
 }
@@ -256,14 +259,27 @@ button:focus-visible {
 
 .flex-container {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+}
+
+.filterset-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.button-container {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
 }
 
 .movie-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
   padding: 2rem;
+  margin: -1rem;
 }
 
 img {
@@ -306,11 +322,41 @@ img {
   cursor: pointer;
 }
 
+/* Heart button styles */
+.heart-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  background-image: url("../img/heart-empty-outline.svg"); /* Empty heart icon */
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: transform 0.3s ease;
+}
+
+.heart-button:focus {
+  outline: none; /* Ensure no focus outline appears */
+  box-shadow: none; /* Remove any focus shadow */
+}
+
+.heart-button.filled {
+  background-image: url("../img/heart-logo-svgrepo-com.svg"); /* Filled heart icon */
+}
+
+.heart-button:hover {
+  transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
 #go-back-button {
+  position: absolute; /* Position it relative to .movie-info */
+  bottom: 1rem; /* Place it at the bottom */
+  right: 2rem;
   display: inline-block;
   position: absolute;
-  bottom: 1rem;
-  right: 10rem;
   margin-bottom: 1rem;
   padding: 0.6em 1.2em;
   font-size: 1em;
@@ -331,17 +377,19 @@ img {
   padding: 2rem;
   max-width: 1200px;
   margin: 0 auto;
-  display: flex;
   gap: 2rem;
   align-items: flex-start;
   background-color: #1a1a1a;
   padding: 2rem;
   border-radius: 8px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
 }
 
 .movie-poster img {
-  width: 100%;
+  display: block;
+  margin: 0 auto;
+  width: 70%;
   max-width: 350px;
   border-radius: 8px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
@@ -356,6 +404,7 @@ img {
   font-size: 2rem;
   margin-bottom: 1rem;
   color: #ffffff;
+  margin-top: 1.5rem;
 }
 
 .movie-info p {
@@ -369,15 +418,12 @@ img {
 }
 
 .setting-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
   margin-bottom: 1rem;
   font-size: 1rem;
   color: #ffffff;
-  align-items: flex-start;
-  width: 400px; /* Make the select and input take full width */
 }
 
 .setting-container label {
@@ -399,7 +445,7 @@ img {
 }
 
 .setting-container select {
-  width: 90%;
+  width: 100%;
 }
 
 .setting-container input[type="number"] {
@@ -419,12 +465,17 @@ img {
   box-shadow: 0 0 5px rgba(131, 137, 255, 0.5);
 }
 
+.setting-container button {
+  width: 50%;
+  height: 50px;
+}
+
 footer {
+  margin-top: auto; /* Push the footer to the bottom */
   background-color: #0b2950;
   color: white;
   text-align: center;
   padding: 1rem 0;
-  margin-top: 2rem;
 }
 
 .footer-container {
@@ -465,25 +516,49 @@ footer {
   font-size: 0.9rem;
 }
 
-@media (max-width: 640px) {
+/* Responsive movie grid */
+@media (min-width: 768px) {
   .movie-details {
-    display: block;
+    display: flex;
   }
   .movie-details img {
-    width: 50%;
+    width: 100%;
   }
-}
-
-/* Responsive movie grid */
-@media (min-width: 480px) {
-  .movie-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .movie-info h1 {
+    margin-top: 0;
   }
-}
 
-@media (min-width: 768px) {
   .movie-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .flex-container {
+    flex-direction: row;
+  }
+
+  .setting-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 400px;
+  }
+
+  .setting-container button {
+    width: 7rem;
+    height: auto;
+  }
+
+  .button-container {
+    flex-direction: column;
+  }
+
+  .filterset-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 90%;
   }
 }
 
@@ -521,6 +596,20 @@ footer {
   button:hover {
     background-color: #0c47a1; /* Darker blue on hover */
     border-color: #0c47a1;
+  }
+
+  .heart-button {
+    background-color: transparent;
+    border: none;
+    background-image: url("../img/heart-empty-svgrepo-com.svg");
+  }
+
+  .heart-button.filled {
+    background-image: url("../img/heart-logo-svgrepo-com.svg"); /* Filled heart icon */
+  }
+
+  .heart-button:hover {
+    background-color: transparent;
   }
 
   /* Navigation bar */
@@ -620,6 +709,9 @@ footer {
   /* Setting container */
   .setting-container {
     color: #111010; /* Dark text */
+  }
+  .setting-container label {
+    color: #111010; /* Dark label text */
   }
   .setting-container select,
   .setting-container input[type="number"] {
