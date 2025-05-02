@@ -1,36 +1,43 @@
 import { handleRoute, navigateTo } from "./router.js";
 
-document.querySelectorAll("nav a").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    const path = event.target.getAttribute("href");
-    navigateTo(path);
+// Set up navigation links to use client-side routing
+function setupNavigation() {
+  document.querySelectorAll("nav a").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const path = event.target.getAttribute("href");
+      navigateTo(path);
+    });
   });
-});
+}
 
-document.addEventListener("DOMContentLoaded", () => {
+// Initialize theme based on saved preference or default to dark theme
+function initializeTheme() {
   const themeSwitcher = document.getElementById("theme-switcher");
   const body = document.body;
 
-  // Check localStorage for the saved theme
+  // Load the saved theme from localStorage or default to "dark-theme"
   const savedTheme = localStorage.getItem("theme") || "dark-theme";
   body.classList.add(savedTheme);
 
-  // Update the button content based on the current theme
+  // Set the theme switcher button icon
   themeSwitcher.textContent = savedTheme === "dark-theme" ? "🌙" : "☀️";
 
-  // Add event listener to the theme switcher button
+  // Add event listener to toggle theme
   themeSwitcher.addEventListener("click", () => {
-    if (body.classList.contains("light-theme")) {
-      body.classList.remove("light-theme");
-      localStorage.setItem("theme", "dark-theme");
-      themeSwitcher.textContent = "🌙"; // Moon icon for dark theme
-    } else {
-      body.classList.add("light-theme");
-      localStorage.setItem("theme", "light-theme");
-      themeSwitcher.textContent = "☀️"; // Sun icon for light theme
-    }
+    const isLightTheme = body.classList.contains("light-theme");
+    body.classList.toggle("light-theme", !isLightTheme);
+    localStorage.setItem("theme", isLightTheme ? "dark-theme" : "light-theme");
+    themeSwitcher.textContent = isLightTheme ? "🌙" : "☀️"; // Update icon
   });
-});
+}
 
-handleRoute();
+// Initialize the application
+function initializeApp() {
+  setupNavigation();
+  initializeTheme();
+  handleRoute(); // Handle the initial route
+}
+
+// Run the application once the DOM is fully loaded
+document.addEventListener("DOMContentLoaded", initializeApp);

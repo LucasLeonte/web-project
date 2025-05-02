@@ -33,39 +33,25 @@ export async function homePage() {
     </div>
   `;
 
-  // Fetch and render popular movies
-  const popularMovies = await fetchMovies("popular");
-  renderMovies(popularMovies.results, ".popular-movies");
-
-  // Fetch and render upcoming movies
-  const upcomingMovies = await fetchMovies("upcoming");
-  renderMovies(upcomingMovies.results, ".upcoming-movies");
-
-  // Fetch and render top-rated movies
-  const topRatedMovies = await fetchMovies("top_rated");
-  renderMovies(topRatedMovies.results, ".top-rated-movies");
+  // Fetch and render movies for each category
+  await Promise.all([
+    fetchAndRenderMovies("popular", ".popular-movies"),
+    fetchAndRenderMovies("upcoming", ".upcoming-movies"),
+    fetchAndRenderMovies("top_rated", ".top-rated-movies"),
+  ]);
 
   document.querySelector("#loading").style.display = "none";
 
-  const searchInput = document.getElementById("search");
-
-  document.getElementById("search-button").addEventListener("click", () => {
-    const query = searchInput.value.trim();
-    if (query) {
-      searchMovies(query);
-    }
-  });
-
-  searchInput.addEventListener("keypress", (event) => {
-    if (event.key === "Enter") {
-      const query = searchInput.value.trim();
-      if (query) {
-        searchMovies(query);
-      }
-    }
-  });
+  setupSearch();
 }
 
+// Fetch movies and render them in the specified container
+async function fetchAndRenderMovies(category, containerSelector) {
+  const movies = await fetchMovies(category);
+  renderMovies(movies.results, containerSelector);
+}
+
+// Render movies in a container
 function renderMovies(movies, containerSelector) {
   const container = document.querySelector(containerSelector);
   container.innerHTML = movies
@@ -80,10 +66,8 @@ function renderMovies(movies, containerSelector) {
     )
     .join("");
 
-  const movieCards = document.querySelectorAll(
-    `${containerSelector} .movie-card`
-  );
-  movieCards.forEach((card) => {
+  // Add click event listeners to movie cards
+  container.querySelectorAll(".movie-card").forEach((card) => {
     card.addEventListener("click", () => {
       const movieId = card.getAttribute("data-id");
       navigateTo(`/movie/${movieId}`);
@@ -91,35 +75,41 @@ function renderMovies(movies, containerSelector) {
   });
 }
 
-const searchMovies = async (query) => {
-  const data = await fetchMoviesBySearch(query);
+// Set up search functionality
+function setupSearch() {
+  const searchInput = document.getElementById("search");
+  const searchButton = document.getElementById("search-button");
 
+  const handleSearch = () => {
+    const query = searchInput.value.trim();
+    if (query) searchMovies(query);
+  };
+
+  searchButton.addEventListener("click", handleSearch);
+  searchInput.addEventListener("keypress", (event) => {
+    if (event.key === "Enter") handleSearch();
+  });
+}
+
+// Search for movies and render results
+async function searchMovies(query) {
+  const data = await fetchMoviesBySearch(query);
   if (data.results.length > 0) {
     renderSearchResults(data.results);
   } else {
     renderNoResults();
   }
-};
+}
 
+// Render search results
 function renderSearchResults(movies) {
-  // Filter out movies without a poster
   const moviesWithPosters = movies.filter((movie) => movie.poster_path);
-
-  // Check if the search results section already exists
   let searchSection = document.querySelector(".search-results-section");
+
   if (!searchSection) {
-    // Create a new section for search results
-    searchSection = document.createElement("div");
-    searchSection.classList.add("movies-section", "search-results-section");
-    searchSection.innerHTML = `
-      <h2>Search Results</h2>
-      <div class="movies search-results"></div>
-    `;
-    const popularSection = document.querySelector(".popular-movies-section");
-    popularSection.parentNode.insertBefore(searchSection, popularSection);
+    searchSection = createSearchSection();
   }
 
-  // Render movies in the search results section
   const container = searchSection.querySelector(".search-results");
   container.innerHTML = moviesWithPosters
     .map(
@@ -132,8 +122,7 @@ function renderSearchResults(movies) {
     )
     .join("");
 
-  const movieCards = container.querySelectorAll(".movie-card");
-  movieCards.forEach((card) => {
+  container.querySelectorAll(".movie-card").forEach((card) => {
     card.addEventListener("click", () => {
       const movieId = card.getAttribute("data-id");
       navigateTo(`/movie/${movieId}`);
@@ -141,26 +130,30 @@ function renderSearchResults(movies) {
   });
 }
 
+// Render "No results found" message
 function renderNoResults() {
-  // Check if the search results section already exists
   let searchSection = document.querySelector(".search-results-section");
   if (!searchSection) {
-    // Create a new section for search results
-    searchSection = document.createElement("div");
-    searchSection.classList.add("movies-section", "search-results-section");
-    searchSection.innerHTML = `
-      <h2>Search Results</h2>
-      <div class="movies search-results"></div>
-    `;
-    const popularSection = document.querySelector(".popular-movies-section");
-    popularSection.parentNode.insertBefore(searchSection, popularSection);
+    searchSection = createSearchSection();
   }
 
-  // Display "No results found" message
   const container = searchSection.querySelector(".search-results");
   container.innerHTML = `
     <p style="font-size: 1.2rem; text-align: center;">
       No results found. Please try a different search query.
     </p>
   `;
+}
+
+// Create a search results section
+function createSearchSection() {
+  const searchSection = document.createElement("div");
+  searchSection.classList.add("movies-section", "search-results-section");
+  searchSection.innerHTML = `
+    <h2>Search Results</h2>
+    <div class="movies search-results"></div>
+  `;
+  const popularSection = document.querySelector(".popular-movies-section");
+  popularSection.parentNode.insertBefore(searchSection, popularSection);
+  return searchSection;
 }

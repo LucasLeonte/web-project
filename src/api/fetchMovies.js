@@ -1,3 +1,4 @@
+// Fetch movies from TMDB API based on the provided filter
 export async function fetchMovies(filter = "discover") {
   const options = {
     method: "GET",
@@ -8,15 +9,25 @@ export async function fetchMovies(filter = "discover") {
     },
   };
 
+  // Determine the API endpoint based on the filter
   const endpoint =
     filter === "discover"
       ? "https://api.themoviedb.org/3/discover/movie"
       : `https://api.themoviedb.org/3/movie/${filter}`;
 
-  const response = await fetch(
-    `${endpoint}?include_adult=false&include_video=false&language=en-US&page=1`,
-    options
-  );
-  const data = await response.json();
-  return data;
+  try {
+    const response = await fetch(
+      `${endpoint}?include_adult=false&include_video=false&language=en-US&page=1`,
+      options
+    );
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch movies with filter: ${filter}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("Error fetching movies:", error);
+    throw error; // Re-throw the error to handle it in the calling function
+  }
 }
