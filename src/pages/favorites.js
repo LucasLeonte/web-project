@@ -4,10 +4,10 @@ import { fetchMovieById } from "../api/fetchMovieById";
 export async function favoritesPage() {
   const app = document.querySelector("#app");
   app.innerHTML = `
-        <h1>Favorites</h1>
-        <h2 id="loading">Loading movies...</h2>
-        <div id="favorites-list" class="movie-grid"></div>
-    `;
+    <h1>Favorites</h1>
+    <h2 id="loading">Loading movies...</h2>
+    <div id="favorites-list" class="movie-grid"></div>
+  `;
 
   const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
 
@@ -19,16 +19,11 @@ export async function favoritesPage() {
     return;
   }
 
-  const favoriteMovies = [];
-  for (const movieId of favorites) {
-    try {
-      const movie = await fetchMovieById(movieId);
-      favoriteMovies.push(movie);
-    } catch (error) {
-      console.error(`Error fetching movie with ID ${movieId}:`, error);
-    }
-  }
+  // Fetch all favorite movies in parallel
+  const favoriteMovies = await Promise.all(
+    favorites.map((movieId) => fetchMovieById(movieId))
+  );
 
-  makeMovieGrid(favoriteMovies); // Render the grid
-  lazyLoadImages(); // Ensure lazy loading is applied to the images
+  makeMovieGrid(favoriteMovies);
+  lazyLoadImages();
 }

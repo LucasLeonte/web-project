@@ -91,7 +91,7 @@ function renderMovies(movies, containerSelector) {
   });
 }
 
-async function searchMovies(query) {
+const searchMovies = async (query) => {
   const data = await fetchMoviesBySearch(query);
 
   if (data.results.length > 0) {
@@ -99,7 +99,7 @@ async function searchMovies(query) {
   } else {
     renderNoResults();
   }
-}
+};
 
 function renderSearchResults(movies) {
   // Filter out movies without a poster

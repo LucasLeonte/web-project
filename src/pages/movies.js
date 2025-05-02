@@ -152,6 +152,19 @@ function applyFilters() {
   const ratingValue = document.getElementById("rating").value;
   const yearValue = document.getElementById("year").value;
 
+  // Validate inputs
+  if (
+    yearValue &&
+    (isNaN(yearValue) ||
+      yearValue < 1900 ||
+      yearValue > new Date().getFullYear())
+  ) {
+    alert(
+      "Please enter a valid release year between 1900 and the current year."
+    );
+    return;
+  }
+
   // Update the <h1> text dynamically
   document.querySelector("h1").textContent = categoryText;
 
