@@ -13,16 +13,15 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Ensure the body and #app take up the full height of the viewport */
 body {
   display: flex;
   flex-direction: column;
-  min-height: 100vh; /* Ensure the body spans the full height of the viewport */
+  min-height: 100vh;
   margin: 0;
 }
 
 #app {
-  flex: 1; /* Allow #app to grow and take up available space */
+  flex: 1;
   display: flex;
   flex-direction: column;
   max-width: 1280px;
@@ -49,11 +48,11 @@ nav {
 }
 
 #theme-switcher {
-  font-size: 1.5rem; /* Increase icon size */
+  font-size: 1.5rem;
   padding: 0.5rem;
   margin: 0;
-  background-color: transparent; /* Transparent background */
-  border: none; /* Remove border */
+  background-color: transparent;
+  border: none;
   cursor: pointer;
   transition: transform 0.3s ease;
   position: absolute;
@@ -62,7 +61,7 @@ nav {
 }
 
 #theme-switcher:hover {
-  transform: scale(1.2); /* Slight zoom effect on hover */
+  transform: scale(1.2);
 }
 
 ul {
@@ -119,12 +118,12 @@ button:focus-visible {
   text-align: center;
   padding: 3rem;
   min-height: 35vh;
-  width: 100%; /* Ensure it takes up the full width */
+  width: 100%;
   background: url("../img/_header.webp") no-repeat center center;
   background-size: cover;
-  margin: 0 auto; /* Remove the negative margin */
-  overflow: hidden; /* Prevent any overflow */
-  box-sizing: border-box; /* Include padding and border in width/height calculations */
+  margin: 0 auto;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .home-container h1 {
@@ -205,18 +204,18 @@ movies-section h2 {
 .movies {
   display: flex;
   gap: 1rem;
-  overflow-x: auto; /* Enable horizontal scrolling */
+  overflow-x: auto;
   padding-bottom: 1rem;
-  scrollbar-width: thin; /* For Firefox */
-  scrollbar-color: #646cff transparent; /* For Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: #646cff transparent;
 }
 
 .movies::-webkit-scrollbar {
-  height: 8px; /* Height of the scrollbar */
+  height: 8px;
 }
 
 .movies::-webkit-scrollbar-thumb {
-  background-color: #646cff; /* Scrollbar color */
+  background-color: #646cff;
   border-radius: 4px;
 }
 
@@ -225,28 +224,28 @@ movies-section h2 {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  flex: 0 0 auto; /* Prevent shrinking and allow horizontal scrolling */
+  flex: 0 0 auto;
   width: 150px;
   background-color: #1a1a1a;
-  border: gray 1px solid; /* Match the border style of movie-element */
+  border: gray 1px solid;
   border-radius: 8px;
   overflow: hidden;
   font-weight: bold;
   color: #ffffff;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Add shadow for a modern look */
-  transition: transform 0.3s ease; /* Add hover effect */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
 }
 
 .movie-card img {
   width: 100%;
   height: auto;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Match the shadow of movie-element img */
-  transition: transform 0.3s ease; /* Add hover effect */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
 }
 
 .movie-card:hover {
   img {
-    transform: scale(1.05); /* Scale effect on hover */
+    transform: scale(1.05);
   }
   cursor: pointer;
 }
@@ -332,15 +331,15 @@ img {
   background-color: transparent;
   border: none;
   cursor: pointer;
-  background-image: url("../img/heart-empty-outline.svg"); /* Empty heart icon */
+  background-image: url("../img/heart-empty-outline.svg");
   background-size: cover;
   background-repeat: no-repeat;
   transition: transform 0.3s ease;
 }
 
 .heart-button:focus {
-  outline: none; /* Ensure no focus outline appears */
-  box-shadow: none; /* Remove any focus shadow */
+  outline: none;
+  box-shadow: none;
 }
 
 .heart-button.filled {
@@ -348,12 +347,12 @@ img {
 }
 
 .heart-button:hover {
-  transform: scale(1.1); /* Slight zoom effect on hover */
+  transform: scale(1.1);
 }
 
 #go-back-button {
-  position: absolute; /* Position it relative to .movie-info */
-  bottom: 1rem; /* Place it at the bottom */
+  position: absolute;
+  bottom: 1rem;
   right: 2rem;
   display: inline-block;
   position: absolute;
@@ -471,7 +470,7 @@ img {
 }
 
 footer {
-  margin-top: auto; /* Push the footer to the bottom */
+  margin-top: auto;
   background-color: #0b2950;
   color: white;
   text-align: center;
@@ -569,9 +568,8 @@ footer {
 }
 
 .light-theme {
-  /* General background and text colors */
-  background-color: #f9f9f9; /* Light background */
-  color: #111010; /* Dark text for contrast */
+  background-color: #f9f9f9;
+  color: #111010;
 
   h1,
   h2,
@@ -581,20 +579,19 @@ footer {
 
   /* Links */
   a {
-    color: #1a73e8; /* Blue link color for light theme */
+    color: #1a73e8;
   }
   a:hover {
-    color: #0c47a1; /* Darker blue for hover */
+    color: #0c47a1;
   }
 
-  /* Buttons */
   button {
     background-color: #1a73e8;
-    color: #ffffff; /* White text for contrast */
-    border: 1px solid #1a73e8; /* Match button background */
+    color: #ffffff;
+    border: 1px solid #1a73e8;
   }
   button:hover {
-    background-color: #0c47a1; /* Darker blue on hover */
+    background-color: #0c47a1;
     border-color: #0c47a1;
   }
 
@@ -612,24 +609,22 @@ footer {
     background-color: transparent;
   }
 
-  /* Navigation bar */
   nav {
     background-color: #f9f9f9;
-    border-bottom: 1px solid #e0e0e0; /* Subtle border for separation */
+    border-bottom: 1px solid #e0e0e0;
   }
 
-  /* Footer */
   footer {
-    background-color: #ffffff; /* White footer background */
-    color: #111010; /* Dark text */
-    border-top: 1px solid #e0e0e0; /* Subtle border for separation */
+    background-color: #ffffff;
+    color: #111010;
+    border-top: 1px solid #e0e0e0;
   }
 
   .footer-container a {
-    color: #1a73e8; /* Blue links in footer */
+    color: #1a73e8;
   }
   .footer-container a:hover {
-    color: #0c47a1; /* Darker blue on hover */
+    color: #0c47a1;
   }
 
   .home-container {
@@ -642,16 +637,16 @@ footer {
 
   /* Search bar */
   .search-bar input {
-    background-color: #ffffff; /* White input background */
-    color: #111010; /* Dark text */
-    border: 1px solid #e0e0e0; /* Subtle border */
+    background-color: #ffffff;
+    color: #111010;
+    border: 1px solid #e0e0e0;
   }
   .search-bar input::placeholder {
-    color: #757575; /* Subtle placeholder color */
+    color: #757575;
   }
   .search-bar input:focus {
-    border-color: #1a73e8; /* Blue border on focus */
-    box-shadow: 0 0 5px rgba(26, 115, 232, 0.5); /* Blue glow */
+    border-color: #1a73e8;
+    box-shadow: 0 0 5px rgba(26, 115, 232, 0.5);
   }
   .search-bar button {
     background-color: white;
@@ -661,45 +656,45 @@ footer {
     color: #000000;
   }
   .search-bar button:hover svg {
-    color: #0c47a1; /* Darker blue on hover */
+    color: #0c47a1;
   }
 
   /* Movies section */
   .movies-section {
-    color: #111010; /* Dark text */
+    color: #111010;
   }
   .movies-section h2 {
-    color: #111010; /* Dark heading */
+    color: #111010;
   }
 
   /* Movie cards */
   .movie-card {
-    background-color: #ffffff; /* White card background */
-    border: 1px solid #e0e0e0; /* Subtle border */
-    color: #111010; /* Dark text */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    color: #111010;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   }
   .movie-card:hover {
-    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15); /* Slightly stronger shadow on hover */
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
   }
   .movie-card p {
-    color: #111010; /* Dark text */
+    color: #111010;
   }
 
   /* Movie details */
   .movie-details {
-    background-color: #ffffff; /* White background */
-    color: #111010; /* Dark text */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    background-color: #ffffff;
+    color: #111010;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   }
   .movie-info h1 {
-    color: #111010; /* Dark heading */
+    color: #111010;
   }
   .movie-info p {
-    color: #111010; /* Dark text */
+    color: #111010;
   }
   .movie-info strong {
-    color: #1a73e8; /* Blue highlights */
+    color: #1a73e8;
   }
 
   .movie-element {
@@ -708,24 +703,24 @@ footer {
 
   /* Setting container */
   .setting-container {
-    color: #111010; /* Dark text */
+    color: #111010;
   }
   .setting-container label {
-    color: #111010; /* Dark label text */
+    color: #111010;
   }
   .setting-container select,
   .setting-container input[type="number"] {
-    background-color: #ffffff; /* White input background */
-    color: #111010; /* Dark text */
-    border: 1px solid #e0e0e0; /* Subtle border */
+    background-color: #ffffff;
+    color: #111010;
+    border: 1px solid #e0e0e0;
   }
   .setting-container select:hover,
   .setting-container input[type="number"]:hover {
-    border-color: #1a73e8; /* Blue border on hover */
+    border-color: #1a73e8;
   }
   .setting-container select:focus,
   .setting-container input[type="number"]:focus {
-    border-color: #1a73e8; /* Blue border on focus */
-    box-shadow: 0 0 5px rgba(26, 115, 232, 0.5); /* Blue glow */
+    border-color: #1a73e8;
+    box-shadow: 0 0 5px rgba(26, 115, 232, 0.5);
   }
 }

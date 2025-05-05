@@ -92,17 +92,17 @@ function setupSearch() {
 }
 
 // Search for movies and render results
-async function searchMovies(query) {
+const searchMovies = async (query) => {
   const data = await fetchMoviesBySearch(query);
   if (data.results.length > 0) {
     renderSearchResults(data.results);
   } else {
     renderNoResults();
   }
-}
+};
 
 // Render search results
-function renderSearchResults(movies) {
+const renderSearchResults = (movies) => {
   const moviesWithPosters = movies.filter((movie) => movie.poster_path);
   let searchSection = document.querySelector(".search-results-section");
 
@@ -128,7 +128,7 @@ function renderSearchResults(movies) {
       navigateTo(`/movie/${movieId}`);
     });
   });
-}
+};
 
 // Render "No results found" message
 function renderNoResults() {
