@@ -1,7 +1,7 @@
 
 1. Projectbeschrijving en functionaliteiten
 
-Voor deze opdracht heb ik een website gemaakt waarin er informatie te vinden is over films. Hiervoor heb ik een aantal API's gebruikt van The Movie Database (TMDB).
+Dit is een interactieve single-page website waarin er informatie te vinden is over films. Hiervoor heb ik een aantal API's gebruikt van The Movie Database (TMDB).
 
 Een aantal functionaliteiten zijn:
 - Films zoeken op titel
